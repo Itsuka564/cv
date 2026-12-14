@@ -1,51 +1,75 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import useSound from '../useSound'
 
 function PageTransition({ trigger, label }) {
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(trigger > 0)
   const { transitionSound } = useSound()
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false)
-    }, 1000)
-
-    return () => clearTimeout(timer)
-  }, [])
 
   useEffect(() => {
     if (trigger === 0) return
 
-    setVisible(true)
-
     const soundTimer = setTimeout(() => {
       transitionSound()
-    }, 180)
+    }, 80)
 
-    const timer = setTimeout(() => {
+    const hideTimer = setTimeout(() => {
       setVisible(false)
-    }, 1000)
+    }, 560)
 
     return () => {
-      clearTimeout(timer)
       clearTimeout(soundTimer)
+      clearTimeout(hideTimer)
     }
   }, [trigger, transitionSound])
 
-  if (!visible) return null
-
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      <div className="absolute inset-0 bg-[#161817] page-black" />
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.16 } }}
+          className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+          aria-hidden="true"
+        >
+          {/* Deep Black Slash */}
+          <motion.div
+            initial={{ x: '-115%' }}
+            animate={{ x: '115%' }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-0 -skew-x-[16deg] scale-x-125 bg-[#151515]"
+          />
 
-      <div className="absolute inset-0 bg-[#FFF000] page-yellow" />
+          {/* Cyan Accent Edge */}
+          <motion.div
+            initial={{ x: '-115%' }}
+            animate={{ x: '115%' }}
+            transition={{ duration: 0.48, delay: 0.03, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-0 -skew-x-[16deg] scale-x-125 bg-[#00B8D9]"
+          />
 
-      <div className="page-label absolute inset-0 flex items-center justify-center">
-        <div className="bg-[#161817] px-8 py-4 text-sm font-black uppercase tracking-[0.35em] text-[#FFF000]">
-          {label}
-        </div>
-      </div>
-    </div>
+          {/* Vivid Yellow Primary Slash */}
+          <motion.div
+            initial={{ x: '-115%' }}
+            animate={{ x: '115%' }}
+            transition={{ duration: 0.46, delay: 0.06, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-0 -skew-x-[16deg] scale-x-125 bg-[#FFE500]"
+          />
+
+          {/* Section Title Plate */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: [0, 1, 1, 0], scale: [0.92, 1, 1, 1.04] }}
+            transition={{ duration: 0.5, times: [0, 0.22, 0.78, 1] }}
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <div className="-skew-x-[10deg] border-4 border-[#151515] bg-[#F5F3EB] px-8 py-3 text-base font-black uppercase tracking-[0.28em] text-[#151515] shadow-[8px_8px_0_#F04438]">
+              <span className="block skew-x-[10deg]">{label}</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 

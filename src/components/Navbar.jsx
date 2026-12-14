@@ -1,213 +1,137 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import useSound from '../useSound'
+import { NAV_ITEMS } from '../data/portfolioData'
 
-function Navbar({ onNavigate }) {
+function Navbar({ activeSection, onNavigate }) {
   const [isOpen, setIsOpen] = useState(false)
   const { hoverSound, selectSound } = useSound()
 
-  const menuItems = [
-    { label: 'Home', href: '#home', number: '01' },
-    { label: 'About', href: '#about', number: '02' },
-    { label: 'Skills', href: '#skills', number: '03' },
-    { label: 'Experience', href: '#experience', number: '04' },
-    { label: 'Projects', href: '#projects', number: '05' },
-  ]
-
-  const handleClick = (event, label, href) => {
+  const handleClick = (event, item) => {
     event.preventDefault()
-
     selectSound()
     setIsOpen(false)
+    onNavigate?.(item.label)
 
-    const target = document.querySelector(href)
-
-    onNavigate?.(label)
-
-    requestAnimationFrame(() => {
-      target?.scrollIntoView({
-        behavior: 'instant',
-        block: 'start',
-      })
-    })
+    const target = document.querySelector(item.href)
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 150)
+    }
   }
 
   return (
-    <nav className="fixed left-0 top-0 z-50 w-full bg-[#FFF000] text-[#161817] shadow-[0_5px_0_#161817]">
-      {/* ORANGE TOP LINE */}
-      <div className="absolute left-0 top-0 h-1 w-full bg-[#FE9F10]" />
-
-      <div className="mx-auto flex h-[84px] max-w-[1400px] items-center justify-between px-6">
-
-        {/* LOGO */}
+    <nav
+      aria-label="Primary Navigation"
+      className="fixed left-0 top-0 z-50 w-full border-b-4 border-[#151515] bg-[#FFE500] text-[#151515]"
+    >
+      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-10">
+        {/* Brand */}
         <a
           href="#home"
           onMouseEnter={hoverSound}
-          onClick={(event) => handleClick(event, 'Home', '#home')}
-          className="group relative flex items-center gap-3"
+          onClick={(e) => handleClick(e, NAV_ITEMS[0])}
+          className="group flex items-center gap-3"
         >
-          <img
-            src="/images/logo.png"
-            alt="Logo Arvian"
-            className="h-11 w-auto object-contain"
-          />
-
-          <span className="text-2xl font-black uppercase tracking-[-0.04em]">
-            Arvian
-            <span className="text-[#FE9F10]">.</span>
+          <span className="flex h-10 w-10 items-center justify-center -skew-x-[12deg] border-2 border-[#151515] bg-[#151515] text-base font-black uppercase text-[#FFE500] shadow-[3px_3px_0_#F04438] transition-transform group-hover:-translate-y-0.5">
+            <span className="skew-x-[12deg]">A</span>
           </span>
-
-          <span className="absolute -bottom-2 left-0 h-1 w-0 bg-[#161817] transition-all duration-300 group-hover:w-full" />
+          <div className="leading-none">
+            <span className="block text-2xl font-black uppercase tracking-[-0.03em]">
+              Arvian<span className="text-[#F04438]">.</span>
+            </span>
+          </div>
         </a>
 
-        {/* DESKTOP MENU */}
-        <div className="hidden items-center gap-2 md:flex">
-          {menuItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onMouseEnter={hoverSound}
-              onClick={(event) =>
-                handleClick(event, item.label, item.href)
-              }
-              className="group relative flex items-center gap-3 px-5 py-4 text-[11px] font-black uppercase tracking-[0.18em] transition-all duration-200 hover:-translate-y-1"
-            >
-              {/* HOVER CARD */}
-              <span className="absolute inset-0 -z-10 scale-[0.82] bg-[#FFF100] opacity-0 shadow-[5px_5px_0_#161817] transition-all duration-200 ease-out group-hover:scale-100 group-hover:opacity-100" />
-
-              {/* ORANGE DIAGONAL */}
-              <span className="absolute -right-3 top-0 h-full w-4 -skew-x-[20deg] bg-[#FE9F10] opacity-0 transition-all duration-200 group-hover:right-0 group-hover:opacity-100" />
-
-              {/* NUMBER */}
-              <span className="relative z-10 text-[#161817]/40 transition-all duration-200 group-hover:-translate-x-1 group-hover:text-[#FE9F10]">
-                {item.number}
-              </span>
-
-              {/* LABEL */}
-              <span className="relative z-10 transition-all duration-200 group-hover:translate-x-1">
-                {item.label}
-              </span>
-
-              {/* BOTTOM ACCENT */}
-              <span className="absolute bottom-0 left-1/2 h-1 w-0 -translate-x-1/2 bg-[#161817] transition-all duration-200 group-hover:w-[calc(100%-0.75rem)]" />
-            </a>
-          ))}
-
-          {/* CONTACT */}
-          <a
-            href="#contact"
-            onMouseEnter={hoverSound}
-            onClick={(event) =>
-              handleClick(event, 'Contact', '#contact')
-            }
-            className="group relative ml-4 flex items-center gap-3 overflow-hidden bg-[#161817] px-7 py-4 text-[11px] font-black uppercase tracking-[0.18em] text-[#FFF000] shadow-[5px_5px_0_#FE9F10] transition-all duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_#161817]"
-          >
-            <span className="relative z-10">
-              Contact
-            </span>
-
-            <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-
-            {/* ORANGE DIAGONAL */}
-            <span className="absolute -right-3 top-0 h-full w-4 -skew-x-[20deg] bg-[#FE9F10] transition-all duration-300 group-hover:right-0" />
-          </a>
+        {/* Desktop Game-Menu Navigation */}
+        <div className="hidden items-center gap-1.5 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onMouseEnter={hoverSound}
+                onClick={(e) => handleClick(e, item)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-[0.16em] transition-all duration-150 hover:-translate-y-0.5 ${
+                  isActive
+                    ? '-skew-x-[12deg] bg-[#151515] text-[#FFE500] shadow-[4px_4px_0_#00B8D9]'
+                    : 'text-[#151515] hover:bg-[#F5F3EB]'
+                }`}
+              >
+                <span
+                  className={
+                    isActive
+                      ? 'skew-x-[12deg] text-[#F04438]'
+                      : 'text-[#151515]/50'
+                  }
+                >
+                  {item.number}
+                </span>
+                <span className={isActive ? 'skew-x-[12deg]' : ''}>{item.label}</span>
+              </a>
+            )
+          })}
         </div>
 
-        {/* MOBILE BUTTON */}
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onMouseEnter={hoverSound}
           onClick={() => {
             selectSound()
-            setIsOpen(!isOpen)
+            setIsOpen((prev) => !prev)
           }}
-          aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isOpen}
-          className="relative flex h-13 w-13 items-center justify-center bg-[#161817] text-[#FFF000] shadow-[5px_5px_0_#FE9F10] transition-all duration-200 hover:-translate-y-1 md:hidden"
+          className="flex h-11 w-11 items-center justify-center border-2 border-[#151515] bg-[#151515] text-[#FFE500] shadow-[3px_3px_0_#F04438] lg:hidden"
         >
-          <div className="flex w-6 flex-col gap-1.5">
-            <span
-              className={`block h-0.5 w-full bg-[#FFF000] transition-transform duration-300 ${
-                isOpen ? 'translate-y-2 rotate-45' : ''
-              }`}
-            />
-
-            <span
-              className={`block h-0.5 w-full bg-[#FFF000] transition-opacity duration-200 ${
-                isOpen ? 'opacity-0' : ''
-              }`}
-            />
-
-            <span
-              className={`block h-0.5 w-full bg-[#FFF000] transition-transform duration-300 ${
-                isOpen ? '-translate-y-2 -rotate-45' : ''
-              }`}
-            />
-          </div>
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* MOBILE MENU */}
-      <div
-        className={`overflow-hidden border-t-4 border-[#161817] bg-[#FFF000] transition-all duration-300 md:hidden ${
-          isOpen ? 'max-h-[500px]' : 'max-h-0'
-        }`}
-      >
-        <div className="px-6 py-4">
-          {menuItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onMouseEnter={hoverSound}
-              onClick={(event) =>
-                handleClick(event, item.label, item.href)
-              }
-              className="group relative flex items-center justify-between overflow-hidden border-b-2 border-[#161817]/20 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:px-3"
-            >
-              {/* MOBILE HOVER */}
-              <span className="absolute inset-0 -z-10 scale-x-0 origin-left bg-[#FFF100] transition-transform duration-200 group-hover:scale-x-100" />
-
-              {/* ORANGE SLASH */}
-              <span className="absolute right-2 top-0 h-full w-3 -skew-x-[20deg] bg-[#FE9F10] opacity-0 transition-all duration-200 group-hover:opacity-100" />
-
-              <div className="relative z-10 flex items-center gap-5">
-                <span className="text-[11px] font-black text-[#FE9F10]">
-                  {item.number}
-                </span>
-
-                <span className="text-sm font-black uppercase tracking-[0.15em]">
-                  {item.label}
-                </span>
-              </div>
-
-              <span className="relative z-10 text-lg font-black transition-transform duration-200 group-hover:translate-x-1">
-                ↗
-              </span>
-            </a>
-          ))}
-
-          {/* MOBILE CONTACT */}
-          <a
-            href="#contact"
-            onMouseEnter={hoverSound}
-            onClick={(event) =>
-              handleClick(event, 'Contact', '#contact')
-            }
-            className="group relative mt-5 flex items-center justify-between overflow-hidden bg-[#161817] px-5 py-5 text-xs font-black uppercase tracking-[0.15em] text-[#FFF000] shadow-[5px_5px_0_#FE9F10] transition-all duration-200 hover:-translate-y-1"
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden border-t-4 border-[#151515] bg-[#F5F3EB] lg:hidden"
           >
-            <span className="relative z-10">
-              Contact Me
-            </span>
-
-            <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-
-            <span className="absolute -right-3 top-0 h-full w-4 -skew-x-[20deg] bg-[#FE9F10] transition-all duration-300 group-hover:right-0" />
-          </a>
-        </div>
-      </div>
+            <div className="space-y-2 px-5 py-5">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onMouseEnter={hoverSound}
+                    onClick={(e) => handleClick(e, item)}
+                    className={`flex items-center justify-between border-2 border-[#151515] px-4 py-3 text-xs font-black uppercase tracking-[0.18em] ${
+                      isActive
+                        ? 'bg-[#151515] text-[#FFE500] shadow-[4px_4px_0_#00B8D9]'
+                        : 'bg-[#FFFFFF] text-[#151515]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className={isActive ? 'text-[#F04438]' : 'text-[#151515]/50'}>
+                        {item.number}
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   )
 }

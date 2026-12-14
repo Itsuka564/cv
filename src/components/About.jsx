@@ -1,157 +1,122 @@
-import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { UserCheck } from 'lucide-react'
 import useSound from '../useSound'
+import { PROFILE_DATA } from '../data/portfolioData'
+
+const TRAIT_ACCENTS = ['#F04438', '#00B8D9', '#8BC34A']
 
 function About() {
-  const sectionRef = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
   const { hoverSound } = useSound()
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 },
-    )
-
-    observer.observe(section)
-
-    return () => observer.disconnect()
-  }, [])
-
-  const cards = [
-    {
-      number: '01',
-      title: 'Information Systems',
-      text: 'Mempelajari bagaimana teknologi digunakan untuk mendukung proses bisnis dan pengelolaan informasi.',
-    },
-    {
-      number: '02',
-      title: 'Technology Development',
-      text: 'Memiliki ketertarikan pada pengembangan aplikasi dan penerapan teknologi untuk menyelesaikan masalah.',
-    },
-    {
-      number: '03',
-      title: 'Data & Interface',
-      text: 'Tertarik pada pengolahan data serta pembuatan antarmuka yang sederhana, fungsional, dan mudah digunakan.',
-    },
-  ]
 
   return (
     <section
-      ref={sectionRef}
-      id="about"
-      className="relative overflow-hidden bg-[#161817] px-5 py-24 text-[#F0F0F0] sm:px-6 sm:py-28 lg:px-10 lg:py-32"
+      id="profile"
+      className="relative overflow-hidden border-t-4 border-[#151515] bg-[#F5F3EB] px-5 py-24 text-[#151514] sm:px-6 sm:py-28 lg:px-10 lg:py-32"
     >
-      {/* Background decoration */}
+      {/* Dynamic Diagonal Yellow Shape */}
       <div
-        className={`pointer-events-none absolute -right-20 top-20 h-48 w-48 rotate-45 bg-[#FFE500] opacity-90 transition-all duration-1000 sm:-right-24 sm:top-24 sm:h-64 sm:w-64 ${
-          isVisible ? 'translate-x-0 rotate-45 opacity-90' : 'translate-x-32 rotate-12 opacity-0'
-        }`}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 top-12 h-44 w-44 -skew-x-[18deg] bg-[#FFE500] sm:-right-10 sm:h-64 sm:w-64"
       />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
-        <div
-          className={`mb-14 transition-all duration-700 sm:mb-16 lg:mb-20 ${
-            isVisible
-              ? 'translate-y-0 opacity-100'
-              : 'translate-y-10 opacity-0'
-          }`}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="mb-14 sm:mb-16"
         >
-          <div className="mb-4 flex items-center gap-3 sm:mb-5">
-            <span className="h-[3px] w-10 bg-[#FE9F10] sm:w-14" />
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#FFF000] sm:text-sm">
-              02 / About
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-1 w-10 bg-[#F04438] sm:w-14" />
+            <span className="text-xs font-black uppercase tracking-[0.28em] text-[#151515]/75 sm:text-sm">
+              02 // Character Profile
             </span>
           </div>
 
-          <h2 className="text-[20vw] font-black uppercase leading-[0.72] tracking-[-0.07em] text-[#FFF000] sm:text-[15vw] lg:text-[10rem]">
-            About<span className="text-[#F0F0F0]">.</span>
+          <h2 className="text-[17vw] font-black uppercase leading-[0.76] tracking-[-0.06em] text-[#151515] sm:text-[12vw] lg:text-[8.5rem]">
+            {PROFILE_DATA.title}
+            <span className="text-[#F04438]">.</span>
           </h2>
+        </motion.div>
 
-          <p className="mt-7 max-w-2xl border-l-4 border-[#FE9F10] pl-4 text-sm leading-7 text-[#F0F0F0]/80 sm:mt-8 sm:pl-5 sm:text-base sm:leading-8 lg:text-lg">
-            Saya adalah mahasiswa Sistem Informasi yang memiliki ketertarikan
-            pada teknologi informasi, pengembangan aplikasi, pengolahan data,
-            dan desain antarmuka.
-          </p>
-        </div>
+        {/* Character Profile Layout */}
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
+          {/* Left: Profile Dossier Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="border-4 border-[#151515] bg-[#151515] p-6 text-[#F5F3EB] shadow-[8px_8px_0_#FFE500] sm:p-8"
+          >
+            <div className="mb-6 flex items-center justify-between border-b border-[#F5F3EB]/15 pb-4">
+              <span className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] text-[#FFE500]">
+                <UserCheck className="h-4 w-4" aria-hidden="true" />
+                Character Summary
+              </span>
+              <span className="bg-[#00B8D9] px-2.5 py-0.5 text-[10px] font-black uppercase text-[#151515]">
+                02 // INFO
+              </span>
+            </div>
 
-        {/* Cards */}
-        <div className="grid gap-5 sm:gap-6 lg:grid-cols-3">
-          {cards.map((card, index) => (
-           <article
-  key={card.number}
-  onMouseEnter={hoverSound}
-  className={`group relative overflow-hidden border-2 border-[#F0F0F0]/20 bg-[#2D2D2D] p-6 transition-all duration-300 ease-out hover:-translate-y-3 hover:border-[#FFF000] hover:bg-[#FFF000] hover:text-[#161817] hover:shadow-[8px_8px_0_#FE9F10] active:translate-y-0 active:shadow-none sm:p-7 lg:p-8 ${
-    isVisible
-      ? 'translate-y-0 opacity-100'
-      : 'translate-y-12 opacity-0'
-  }`}
-  style={{
-    transitionDelay: isVisible
-      ? `${200 + index * 150}ms`
-      : '0ms',
-  }}
->
-  {/* Animated diagonal background */}
-  <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rotate-45 bg-[#FE9F10] opacity-0 transition-all duration-500 ease-out group-hover:right-[-35px] group-hover:top-[-35px] group-hover:opacity-100" />
+            <p className="text-sm leading-7 text-[#F5F3EB]/90 sm:text-base">
+              {PROFILE_DATA.summary}
+            </p>
 
-  {/* Card number */}
-  <div className="relative z-10 mb-10 flex items-start justify-between sm:mb-12">
-    <span className="text-5xl font-black leading-none text-[#FFF000] transition-all duration-300 ease-out group-hover:translate-x-2 group-hover:scale-110 group-hover:text-[#161817] sm:text-6xl">
-      {card.number}
-    </span>
+            <dl className="mt-8 space-y-3.5 border-t border-[#F5F3EB]/15 pt-6">
+              {PROFILE_DATA.dossierFields.map((field) => (
+                <div
+                  key={field.label}
+                  className="flex flex-col justify-between gap-1 border-b border-[#F5F3EB]/10 pb-3 sm:flex-row sm:items-center"
+                >
+                  <dt className="text-[10px] font-black uppercase tracking-[0.22em] text-[#FFE500]">
+                    {field.label}
+                  </dt>
+                  <dd className="text-sm font-bold text-[#F5F3EB] sm:text-right">
+                    {field.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </motion.div>
 
-    <span className="h-3 w-3 bg-[#FE9F10] transition-all duration-300 ease-out group-hover:rotate-90 group-hover:scale-150 group-hover:bg-[#161817]" />
-  </div>
+          {/* Right: Focus & Characteristics Panels */}
+          <div className="space-y-5">
+            {PROFILE_DATA.traits.map((trait, index) => {
+              const accent = TRAIT_ACCENTS[index % TRAIT_ACCENTS.length]
+              return (
+                <motion.article
+                  key={trait.number}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  onMouseEnter={hoverSound}
+                  className="group relative border-2 border-[#151515] bg-[#FFFFFF] p-6 shadow-[6px_6px_0_#151515] transition-transform duration-150 hover:-translate-y-1 hover:bg-[#FFE500] sm:p-7"
+                >
+                  <div
+                    className="absolute left-0 top-0 h-full w-2"
+                    style={{ backgroundColor: accent }}
+                  />
+                  <div className="flex items-start gap-5 pl-2">
+                    <span className="-skew-x-[10deg] bg-[#151515] px-3 py-1.5 text-xl font-black text-[#FFE500]">
+                      {trait.number}
+                    </span>
 
-  {/* Content */}
-  <div className="relative z-10">
-    <h3 className="max-w-xs text-2xl font-black uppercase leading-none tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
-      {card.title}
-    </h3>
-
-    <p className="mt-5 text-sm leading-7 text-[#F0F0F0]/70 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#161817]/80 sm:text-base sm:leading-7">
-      {card.text}
-    </p>
-  </div>
-
-  {/* Animated bottom line */}
-  <div className="relative z-10 mt-8 h-[4px] w-10 bg-[#FE9F10] transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#161817]" />
-
-  {/* Hover corner marker */}
-  <div className="absolute bottom-0 right-0 h-0 w-0 border-b-[35px] border-l-[35px] border-b-[#161817] border-l-transparent opacity-0 transition-all duration-300 group-hover:h-[35px] group-hover:w-[35px] group-hover:opacity-100" />
-</article>
-          ))}
-        </div>
-
-        {/* Bottom statement */}
-        <div
-          className={`mt-16 flex flex-col gap-5 border-t-2 border-[#F0F0F0]/20 pt-7 transition-all duration-700 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:pt-8 ${
-            isVisible
-              ? 'translate-y-0 opacity-100'
-              : 'translate-y-8 opacity-0'
-          }`}
-          style={{
-            transitionDelay: isVisible ? '750ms' : '0ms',
-          }}
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F0F0F0]/60 sm:text-sm sm:tracking-[0.25em]">
-            Learning • Building • Exploring
-          </p>
-
-          <div className="flex items-center gap-3">
-            <span className="h-2 w-2 bg-[#22C55E]" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F0F0F0]">
-              Always Learning
-            </span>
+                    <div>
+                      <h3 className="text-2xl font-black uppercase leading-tight tracking-tight text-[#151515]">
+                        {trait.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-[#151515]/80 sm:text-base">
+                        {trait.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.article>
+              )
+            })}
           </div>
         </div>
       </div>
